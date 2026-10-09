@@ -6,5 +6,6 @@ local file="$XDG_CACHE_HOME/zsh/$name.zsh" binpath=${commands[$bin]}
 if [[ ! -s $file || $binpath -nt $file ]]; then
   mkdir -p ${file:h}
   "$bin" "$@" >| $file 2>/dev/null
+  zcompile $file 2>/dev/null
 fi
 source $file

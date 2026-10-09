@@ -15,6 +15,6 @@ zstyle ':completion:*' cache-path "$XDG_CACHE_HOME/zsh/zcompcache"
 autoload -Uz compinit
 _zcd="$XDG_CACHE_HOME/zsh/zcompdump"; [[ -d ${_zcd:h} ]] || mkdir -p ${_zcd:h}
 # full compinit (security audit) at most once a day
-if [[ -n $_zcd(#qN.mh+24) || ! -f $_zcd ]]; then compinit -d $_zcd; else compinit -C -d $_zcd; fi
+if [[ -n $_zcd(#qN.mh+24) || ! -f $_zcd ]]; then compinit -d $_zcd && zcompile $_zcd; else compinit -C -d $_zcd; fi
 unset _zcd
 [[ -s ~/.bun/_bun ]] && source ~/.bun/_bun

@@ -1,0 +1,7 @@
+#!/usr/bin/env zsh
+# Byte-compile config and plugins for faster loading. Runs after every apply
+# ({{ include "dot_config/zsh/dot_zshrc" | sha256sum }}).
+for f in $HOME/.config/zsh/.zshrc $HOME/.config/zsh/conf.d/*.zsh $HOME/.local/share/zsh/plugins/*/*.zsh(N); do
+  zcompile $f 2>/dev/null
+done
+true

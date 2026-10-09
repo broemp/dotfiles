@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# Re-runs whenever the package list below changes.
-# packages: starship zoxide fzf eza bat fd git
+# Re-runs whenever this file changes.
 set -euo pipefail
+pkgs="starship zoxide fzf eza bat fd git atuin mise direnv git-delta ripgrep tealdeer dust duf"
 {{ if eq .chezmoi.os "darwin" -}}
-for p in starship zoxide fzf eza bat fd git; do brew list --formula "$p" >/dev/null 2>&1 || brew install "$p"; done
+for p in $pkgs; do brew list --formula "$p" >/dev/null 2>&1 || brew install "$p"; done
 {{ else if eq .chezmoi.os "linux" -}}
 if command -v brew >/dev/null; then
-  brew install starship zoxide fzf eza bat fd git
+  for p in $pkgs; do brew list --formula "$p" >/dev/null 2>&1 || brew install "$p"; done
 elif command -v apt-get >/dev/null; then
-  sudo apt-get update && sudo apt-get install -y zsh git fzf bat fd-find zoxide curl
+  sudo apt-get update && sudo apt-get install -y zsh git fzf bat fd-find zoxide curl ripgrep direnv git-delta
   command -v starship >/dev/null || curl -sS https://starship.rs/install.sh | sh -s -- -y
-  command -v eza >/dev/null || echo "note: install eza manually (not in older apt repos)"
+  command -v mise >/dev/null     || curl -fsSL https://mise.run | sh
+  command -v atuin >/dev/null    || curl --proto '=https' --tlsv1.2 -LsSf https://setup.atuin.sh | sh
+  echo "note: eza, tealdeer, dust, duf may need manual install on older distros"
 else
-  echo "Unsupported package manager; install: starship zoxide fzf eza bat fd git"
+  echo "Unsupported package manager; install: $pkgs"
 fi
 {{ end -}}

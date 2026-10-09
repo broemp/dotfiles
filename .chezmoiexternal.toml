@@ -4,7 +4,10 @@
      "zsh-autosuggestions"          "zsh-users/zsh-autosuggestions"
      "zsh-completions"              "zsh-users/zsh-completions"
      "zsh-syntax-highlighting"      "zsh-users/zsh-syntax-highlighting"
-     "zsh-history-substring-search" "zsh-users/zsh-history-substring-search" -}}
+     "zsh-history-substring-search" "zsh-users/zsh-history-substring-search"
+     "fzf-tab"                      "Aloxaf/fzf-tab"
+     "zsh-autopair"                 "hlissner/zsh-autopair"
+     "zsh-you-should-use"           "MichaelAquilina/zsh-you-should-use" -}}
 [".local/share/zsh/plugins/{{ $name }}"]
     type = "git-repo"
     url = "https://github.com/{{ $repo }}.git"
