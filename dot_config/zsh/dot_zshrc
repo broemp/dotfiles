@@ -1,0 +1,18 @@
+# Interactive zsh. Everything lives in conf.d/, loaded in filename order.
+# Per-machine, untracked overrides: ~/.config/zsh/local.zsh
+# Secrets (decrypted by chezmoi):   ~/.config/zsh/secrets.zsh
+
+# Safety net when ~/.zshenv was skipped (e.g. ZDOTDIR inherited from a parent shell)
+: ${XDG_CONFIG_HOME:=$HOME/.config} ${XDG_DATA_HOME:=$HOME/.local/share} ${XDG_CACHE_HOME:=$HOME/.cache}
+export XDG_CONFIG_HOME XDG_DATA_HOME XDG_CACHE_HOME
+
+ZPLUGDIR="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/plugins"
+fpath=($ZDOTDIR/functions $fpath)
+autoload -Uz $ZDOTDIR/functions/*(.:t)
+
+for _f in $ZDOTDIR/conf.d/*.zsh(N); do source $_f; done
+unset _f
+
+[[ -r $ZDOTDIR/secrets.zsh ]] && source $ZDOTDIR/secrets.zsh
+[[ -r $ZDOTDIR/local.zsh   ]] && source $ZDOTDIR/local.zsh
+true

@@ -1,0 +1,10 @@
+# Cache the output of `<bin> <args>` and source it; regenerates when bin changes.
+# Usage: cached_init name bin args...
+local name=$1 bin=$2; shift 2
+local file="$XDG_CACHE_HOME/zsh/$name.zsh" binpath=${commands[$bin]}
+[[ -z $binpath ]] && return 1
+if [[ ! -s $file || $binpath -nt $file ]]; then
+  mkdir -p ${file:h}
+  "$bin" "$@" >| $file 2>/dev/null
+fi
+source $file

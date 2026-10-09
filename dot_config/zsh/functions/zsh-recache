@@ -1,0 +1,3 @@
+# Clear all generated caches (completions, init scripts, compdump)
+rm -rf "$XDG_CACHE_HOME/zsh" "$ZDOTDIR"/completions
+echo "Caches cleared; open a new shell."

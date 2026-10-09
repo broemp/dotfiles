@@ -1,0 +1,6 @@
+# Never commit keys or plaintext secrets
+key.txt
+*.key
+secrets.zsh
+local.zsh
+.env

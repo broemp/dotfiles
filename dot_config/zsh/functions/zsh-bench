@@ -1,0 +1,5 @@
+# Average startup time of an interactive shell over N runs (default 10)
+local n=${1:-10} i start
+start=$EPOCHREALTIME
+for i in {1..$n}; do zsh -i -c exit; done
+printf 'avg: %.0f ms\n' $(( (EPOCHREALTIME - start) / n * 1000 ))

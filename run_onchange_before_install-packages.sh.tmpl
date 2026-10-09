@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Re-runs whenever the package list below changes.
+# packages: starship zoxide fzf eza bat fd git
+set -euo pipefail
+{{ if eq .chezmoi.os "darwin" -}}
+for p in starship zoxide fzf eza bat fd git age; do brew list --formula "$p" >/dev/null 2>&1 || brew install "$p"; done
+{{ else if eq .chezmoi.os "linux" -}}
+if command -v brew >/dev/null; then
+  brew install starship zoxide fzf eza bat fd git age
+elif command -v apt-get >/dev/null; then
+  sudo apt-get update && sudo apt-get install -y zsh git fzf bat fd-find zoxide age curl
+  command -v starship >/dev/null || curl -sS https://starship.rs/install.sh | sh -s -- -y
+  command -v eza >/dev/null || echo "note: install eza manually (not in older apt repos)"
+else
+  echo "Unsupported package manager; install: starship zoxide fzf eza bat fd git age"
+fi
+{{ end -}}

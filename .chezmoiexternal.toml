@@ -1,0 +1,14 @@
+# Zsh plugins, cloned into ~/.local/share/zsh/plugins and refreshed weekly.
+{{ range $name, $repo := dict
+     "zsh-defer"                    "romkatv/zsh-defer"
+     "zsh-autosuggestions"          "zsh-users/zsh-autosuggestions"
+     "zsh-completions"              "zsh-users/zsh-completions"
+     "zsh-syntax-highlighting"      "zsh-users/zsh-syntax-highlighting"
+     "zsh-history-substring-search" "zsh-users/zsh-history-substring-search" -}}
+[".local/share/zsh/plugins/{{ $name }}"]
+    type = "git-repo"
+    url = "https://github.com/{{ $repo }}.git"
+    refreshPeriod = "168h"
+    [".local/share/zsh/plugins/{{ $name }}".pull]
+        args = ["--ff-only"]
+{{ end }}

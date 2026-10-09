@@ -1,0 +1,16 @@
+# Login shells only. Homebrew (macOS and Linuxbrew) is put first on PATH here
+# so macOS' path_helper (/etc/zprofile) can't reorder it.
+for _b in /opt/homebrew /home/linuxbrew/.linuxbrew /usr/local; do
+  if [[ -x $_b/bin/brew ]]; then
+    export HOMEBREW_PREFIX=$_b HOMEBREW_CELLAR=$_b/Cellar HOMEBREW_REPOSITORY=$_b
+    [[ $_b == /usr/local ]] || export HOMEBREW_REPOSITORY=$_b
+    typeset -U path
+    path=($_b/bin $_b/sbin $path)
+    fpath=($_b/share/zsh/site-functions $fpath)
+    break
+  fi
+done
+unset _b
+
+[[ -r ~/.orbstack/shell/init.zsh ]] && source ~/.orbstack/shell/init.zsh
+true

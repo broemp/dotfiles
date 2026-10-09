@@ -1,0 +1,3 @@
+# Install Ghostty's terminfo on a remote host (one-time per host)
+[[ -z $1 ]] && { echo "Usage: ghostty-ssh-setup <host>" >&2; return 1 }
+infocmp -x xterm-ghostty | ssh "$1" -- 'tic -x -'

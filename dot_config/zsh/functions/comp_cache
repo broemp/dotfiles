@@ -1,0 +1,9 @@
+# Cache a generated completion script as $ZDOTDIR/completions/_<name>.
+# Usage: comp_cache name bin args...
+local name=$1 bin=$2; shift 2
+local file="$ZDOTDIR/completions/_$name" binpath=${commands[$bin]}
+[[ -z $binpath ]] && return
+if [[ ! -s $file || $binpath -nt $file ]]; then
+  mkdir -p ${file:h}
+  "$bin" "$@" >| $file 2>/dev/null
+fi

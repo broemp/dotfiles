@@ -1,0 +1,4 @@
+# Fuzzy-pick a project directory and cd into it
+local fd=${commands[fd]:-${commands[fdfind]}} selected
+selected=$($fd --type d --min-depth 1 --max-depth 2 . ~/ ~/.config | fzf --prompt="📁 Select project: " --height=40% --layout=reverse --border)
+[[ -n $selected ]] && cd "$selected" && echo "📁 Switched to: ${selected:t}"
