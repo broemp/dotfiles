@@ -19,24 +19,23 @@ Untracked, per machine: `~/.config/zsh/local.zsh`, generated caches in `~/.cache
 
 ## Secrets
 
-Secrets are **never** committed in plaintext. `encrypted_private_secrets.zsh.age` is
-encrypted with [age](https://age-encryption.org) to the public recipient in `.chezmoi.toml.tmpl`.
-chezmoi decrypts it to `~/.config/zsh/secrets.zsh` (mode 0600) on apply.
+No secrets are stored in this repo, encrypted or otherwise. `private_secrets.zsh.tmpl`
+pulls them from 1Password at `chezmoi apply` time (`onepasswordRead`) and writes
+`~/.config/zsh/secrets.zsh` with mode 0600.
 
-The private key lives only in `~/.config/chezmoi/key.txt`. **Back it up (e.g. in 1Password)**;
-without it the secrets can't be decrypted. To edit secrets: `chezmoi edit ~/.config/zsh/secrets.zsh`.
+Requirements: the 1Password desktop app unlocked, with Settings > Developer >
+"Integrate with 1Password CLI" enabled, and the `op` CLI installed
+(`brew install --cask 1password-cli`). Headless Linux: set `OP_SERVICE_ACCOUNT_TOKEN`.
 
 ## New machine
 
 ```sh
-# 1. install chezmoi + age (brew install chezmoi age | apt install age + chezmoi script)
-# 2. put the age key in place
-mkdir -p ~/.config/chezmoi && $EDITOR ~/.config/chezmoi/key.txt && chmod 600 ~/.config/chezmoi/key.txt
-# 3. bootstrap
-chezmoi init --apply <git-url-of-this-repo>
+brew install chezmoi          # or: sh -c "$(curl -fsLS get.chezmoi.io)"
+chezmoi init --apply <git-url-of-this-repo>   # prompts for git name/email/signing key
 ```
 
-Without the key, `chezmoi apply` fails on the secrets file; use `chezmoi apply --exclude=encrypted`.
+Without 1Password available, use `chezmoi apply --exclude=scripts` after removing the
+secrets template, or create `~/.config/zsh/secrets.zsh` by hand.
 
 ## Daily use
 

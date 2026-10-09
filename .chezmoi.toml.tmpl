@@ -2,13 +2,6 @@
 {{- $name := promptStringOnce . "name" "Git name" -}}
 {{- $email := promptStringOnce . "email" "Git email" -}}
 {{- $signingkey := promptStringOnce . "signingkey" "SSH public key for commit signing (empty to disable)" -}}
-# Local chezmoi config, generated on `chezmoi init`.
-encryption = "age"
-
-[age]
-    identity = "~/.config/chezmoi/key.txt"
-    recipient = "age1klkq5hky2x8nnuqu368r3e5wn3pnfwup43jc7yq9xa96dsxqjgtsmdhym4"
-
 [data]
     name = {{ $name | quote }}
     email = {{ $email | quote }}

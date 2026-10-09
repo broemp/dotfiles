@@ -1,7 +1,6 @@
 # Never commit keys or plaintext secrets
 key.txt
 *.key
-secrets.zsh
 local.zsh
 .env
 
@@ -10,3 +9,4 @@ local.zsh
 .config/raycast/node-compile-cache
 .config/raycast/aster-endpoint.json
 .config/lazygit/state.yml
+secrets.zsh
