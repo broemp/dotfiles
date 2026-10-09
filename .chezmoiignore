@@ -2,5 +2,5 @@ README.md
 .gitignore
 LICENSE
 {{ if ne .chezmoi.os "darwin" }}
-# macOS-only things go here
+.config/raycast
 {{ end }}

@@ -1,0 +1,121 @@
+" ─── Options ────────────────────────────────────────────────────────────────
+set relativenumber
+set number
+set scrolloff=4
+set sidescrolloff=8
+set ignorecase
+set smartcase
+set hlsearch
+set incsearch
+set clipboard+=unnamed
+set splitright
+set splitbelow
+set timeoutlen=300
+
+" ─── Emulated plugins ────────────────────────────────────────────────────────
+set surround
+set commentary
+set highlightedyank
+
+" ─── Leader ──────────────────────────────────────────────────────────────────
+let mapleader = " "
+
+" ─── Escape / clear search ───────────────────────────────────────────────────
+nnoremap <Esc> :noh<CR><Esc>
+
+" ─── Better j/k (respects wrapped lines) ─────────────────────────────────────
+nnoremap <expr> j v:count == 0 ? 'gj' : 'j'
+nnoremap <expr> k v:count == 0 ? 'gk' : 'k'
+xnoremap <expr> j v:count == 0 ? 'gj' : 'j'
+xnoremap <expr> k v:count == 0 ? 'gk' : 'k'
+
+" ─── Save ────────────────────────────────────────────────────────────────────
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <Esc>:w<CR>a
+xnoremap <C-s> <Esc>:w<CR>
+
+" ─── Window navigation ───────────────────────────────────────────────────────
+nnoremap <C-h> <C-w>h
+nnoremap <C-j> <C-w>j
+nnoremap <C-k> <C-w>k
+nnoremap <C-l> <C-w>l
+
+" ─── Window splits ───────────────────────────────────────────────────────────
+nnoremap <leader>- :action SplitHorizontally<CR>
+nnoremap <leader>\| :action SplitVertically<CR>
+nnoremap <leader>wd :action Unsplit<CR>
+
+" ─── Tabs / buffers ──────────────────────────────────────────────────────────
+nnoremap <S-h> :action PreviousTab<CR>
+nnoremap <S-l> :action NextTab<CR>
+nnoremap [b :action PreviousTab<CR>
+nnoremap ]b :action NextTab<CR>
+nnoremap <leader>bd :action CloseContent<CR>
+nnoremap <leader>bD :action CloseAllEditors<CR>
+nnoremap <leader><tab>d :action CloseContent<CR>
+nnoremap ]<tab> :action NextTab<CR>
+nnoremap [<tab> :action PreviousTab<CR>
+
+" ─── Move lines ──────────────────────────────────────────────────────────────
+nnoremap <A-j> :action MoveLineDown<CR>
+nnoremap <A-k> :action MoveLineUp<CR>
+xnoremap <A-j> :action MoveLineDown<CR>
+xnoremap <A-k> :action MoveLineUp<CR>
+
+" ─── Better indenting (stay in visual mode) ───────────────────────────────────
+xnoremap < <gv
+xnoremap > >gv
+
+" ─── Search navigation (consistent direction) ────────────────────────────────
+nnoremap n nzv
+nnoremap N Nzv
+
+" ─── Quickfix / occurrence navigation ────────────────────────────────────────
+nnoremap [q :action PreviousOccurence<CR>
+nnoremap ]q :action NextOccurence<CR>
+
+" ─── LSP / Code actions ──────────────────────────────────────────────────────
+nnoremap K :action ShowHoverInfo<CR>
+nnoremap <leader>ca :action ShowIntentionActions<CR>
+nnoremap <leader>cr :action RenameElement<CR>
+nnoremap <leader>cf :action ReformatCode<CR>
+xnoremap <leader>cf :action ReformatCode<CR>
+nnoremap <leader>cd :action ShowErrorDescription<CR>
+
+" ─── Go-to actions ───────────────────────────────────────────────────────────
+nnoremap gd :action GotoDeclaration<CR>
+nnoremap gr :action ShowUsages<CR>
+nnoremap gi :action GotoImplementation<CR>
+nnoremap gt :action GotoTypeDeclaration<CR>
+
+" ─── Diagnostics ─────────────────────────────────────────────────────────────
+nnoremap ]d :action GotoNextError<CR>
+nnoremap [d :action GotoPreviousError<CR>
+nnoremap ]e :action GotoNextError<CR>
+nnoremap [e :action GotoPreviousError<CR>
+
+" ─── Find / search ───────────────────────────────────────────────────────────
+nnoremap <leader><Space> :action GotoFile<CR>
+nnoremap <leader>sg :action FindInPath<CR>
+nnoremap <leader>sA :action SearchEverywhere<CR>
+nnoremap <leader>ss :action GotoSymbol<CR>
+
+" ─── Git ─────────────────────────────────────────────────────────────────────
+nnoremap <leader>gg :action ActivateVersionControlToolWindow<CR>
+nnoremap <leader>gb :action Annotate<CR>
+nnoremap ]g :action VcsShowNextChangeMarker<CR>
+nnoremap [g :action VcsShowPrevChangeMarker<CR>
+
+" ─── Project / file tree ─────────────────────────────────────────────────────
+nnoremap \ :action ActivateProjectToolWindow<CR>
+nnoremap <leader>e :action SelectInProjectView<CR>
+
+" ─── Terminal ────────────────────────────────────────────────────────────────
+nnoremap <leader>ft :action ActivateTerminalToolWindow<CR>
+
+" ─── Quit ────────────────────────────────────────────────────────────────────
+nnoremap <leader>qq :action CloseProject<CR>
+
+" ─── Flash (IdeaVim plugin) ───────────────────────────────────────────────────
+nmap s <Action>(flash.search)
+xmap s <Action>(flash.search)

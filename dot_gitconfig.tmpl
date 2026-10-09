@@ -1,0 +1,33 @@
+[user]
+	name = {{ .name }}
+	email = {{ .email }}
+{{- if .signingkey }}
+	signingkey = {{ .signingkey }}
+{{- end }}
+[core]
+	autocrlf = input
+	filemode = false
+[push]
+	default = simple
+[pull]
+	rebase = true
+[init]
+	defaultBranch = main
+[url "ssh://git@bitbucket.org/"]
+	insteadOf = https://bitbucket.org/
+[url "ssh://git@bitbucket.org:"]
+	insteadOf = https://bitbucket.org
+[url "git@bitbucket.org:"]
+	insteadOf = https://bitbucket.org/
+{{- if .signingkey }}
+[gpg]
+	format = ssh
+[gpg "ssh"]
+{{- if eq .chezmoi.os "darwin" }}
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+{{- else }}
+	program = /opt/1Password/op-ssh-sign
+{{- end }}
+[commit]
+	gpgsign = true
+{{- end }}

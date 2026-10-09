@@ -4,3 +4,9 @@ key.txt
 secrets.zsh
 local.zsh
 .env
+
+# Machine-local / generated app state (never tracked)
+.config/raycast/extensions
+.config/raycast/node-compile-cache
+.config/raycast/aster-endpoint.json
+.config/lazygit/state.yml
