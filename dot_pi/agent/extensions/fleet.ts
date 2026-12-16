@@ -15,7 +15,7 @@
  */
 import { Type } from "typebox";
 import { execFile } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -121,6 +121,12 @@ export default function (pi: any) {
 			const footer =
 				`\n\n[fleet] You are a ${p.role}${ticket ? ` for ${ticket}` : ""} (depth ${depth}), owner is terminal ${self.id}. ` +
 				`When done or stuck, call fleet_report with a concise result (long output: write a file, report its path). Stay within your scope.`;
+			// Optional untracked per-role context (e.g. company workflow rules): ~/.config/herdr-core/local/<role>.md
+			let overlay = "";
+			try {
+				const f = join(homedir(), ".config", "herdr-core", "local", `${p.role}.md`);
+				if (existsSync(f)) overlay = `\n\n[local context]\n${readFileSync(f, "utf8").trim()}`;
+			} catch {}
 			const args = ["run", "--bg", "--name", name, "--cwd", cwd, "--label", `fleet_role=${p.role}`, "--label", `fleet_depth=${depth}`, "--label", `fleet_cwd=${cwd}`];
 			if (ticket) args.push("--label", `fleet_ticket=${ticket}`);
 			const taskName = String(p.title ?? p.task).split("\n")[0].replace(/\s+/g, " ").trim().slice(0, 40);
@@ -141,7 +147,7 @@ export default function (pi: any) {
 					station = ` (no station: ${e.message})`;
 				}
 			}
-			args.push(p.role, p.task + footer);
+			args.push(p.role, p.task + footer + overlay);
 			let out: any;
 			try {
 				out = await hcJson(args, 90_000, signal);
