@@ -83,7 +83,7 @@ export default function (pi: any) {
 		name: "fleet_spawn",
 		label: "Fleet Spawn",
 		description:
-			"Start a fleet agent as a hc child terminal from a role template. Manager may start `lead` (needs ticket + cwd = the ticket worktree from ticket_worktree). " +
+			"Start a fleet agent as a hc child terminal from a role template. Manager may start `lead` (needs ticket + cwd = the task worktree). " +
 			"Lead may start scout/implementer/generalist/reviewer. Workers may start scout/generalist helpers (leaf at depth 3). " +
 			"Give a complete, self-contained task with exact scope; the agent does not see your conversation. Only one writer (implementer/generalist) per cwd at a time.",
 		parameters: Type.Object({
@@ -91,7 +91,7 @@ export default function (pi: any) {
 			task: Type.String({ description: "Self-contained task text" }),
 			name: Type.Optional(Type.String({ description: "Unique name, a-z 0-9 - _ (<=32). Default: <role>-<n>" })),
 			cwd: Type.Optional(Type.String({ description: "Working dir. Lead: required, must be a worktree under ~/.herdr/worktrees. Others: default your cwd" })),
-			ticket: Type.Optional(Type.String({ description: "Jira key, required for lead (e.g. PROJ-123)" })),
+			ticket: Type.Optional(Type.String({ description: "Task key (e.g. issue key), required for lead e.g. PROJ-123" })),
 			title: Type.Optional(Type.String({ description: "Short task name (<=32 chars) shown on the Engineering Floor, e.g. 'fix flag parsing'. Default: first line of task." })),
 		}),
 		async execute(_id: string, p: any, signal?: AbortSignal) {
@@ -107,7 +107,7 @@ export default function (pi: any) {
 
 			if (p.role === "lead") {
 				if (!TICKET.test(ticket)) throw new Error("lead needs a valid ticket key, e.g. PROJ-123.");
-				if (!cwd.startsWith(WORKTREE_ROOT + "/")) throw new Error(`lead cwd must be a ticket worktree under ${WORKTREE_ROOT} (use ticket_worktree first).`);
+				if (!cwd.startsWith(WORKTREE_ROOT + "/")) throw new Error(`lead cwd must be a task worktree under ${WORKTREE_ROOT}.`);
 				if (all.some((t) => t.labels?.fleet_role === "lead" && t.labels?.fleet_ticket === ticket)) throw new Error(`A live lead for ${ticket} already exists.`);
 				if (all.some((t) => t.labels?.fleet_role === "lead" && t.labels?.fleet_cwd === cwd)) throw new Error(`Worktree ${cwd} already belongs to a live lead (one station = one lead = one worktree).`);
 			}
