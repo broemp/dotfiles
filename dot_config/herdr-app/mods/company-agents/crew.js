@@ -63,8 +63,8 @@ export function clashes(snap, isWorking) {
 
 // A new staff member gets their own worktree and branch, named after the branch:
 // <repo>/../.worktrees/<repo>-<branch>, branch <branch> (created from the repo's current HEAD, or reused if it exists).
-export async function hire(exec, { ticket, repo }) {
-  const t = String(ticket ?? "").trim();
+export async function hire(exec, { branch, repo }) {
+  const t = String(branch ?? "").trim();
   if (!/^[A-Za-z0-9][A-Za-z0-9._/-]*$/.test(t) || t.includes("..") || t.endsWith("/") || t.endsWith(".lock")) throw new Error("Branch: letters, digits and - _ . / only");
   const top = (await run(exec, String(repo ?? "").trim(), ["rev-parse", "--show-toplevel"]))?.trim();
   if (!top) {

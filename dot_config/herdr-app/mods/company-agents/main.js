@@ -400,9 +400,9 @@ export default class Agents extends View {
     this.searchInput.on("blur", (_e, cx) => { this.typing = false; cx.notify(); });
     // Hiring: a new staff member gets their own git worktree and branch, named after the branch.
     this.hiring = { open: false, program: "claude", busy: false, error: "" };
-    this.ticketInput = InputState.new({ placeholder: "Branch name, e.g. feature-x" });
+    this.branchInput = InputState.new({ placeholder: "Branch name, e.g. feature-x" });
     this.repoInput = InputState.new({ placeholder: "Repo folder" });
-    this.ticketInput.on("submit", (_e, cx) => this.doHire(cx));
+    this.branchInput.on("submit", (_e, cx) => this.doHire(cx));
     this.repoInput.on("submit", (_e, cx) => this.doHire(cx));
     // Who is about to step on whom: every few seconds, ask git what each desk has changed.
     this.clash = new Map();
@@ -1225,7 +1225,7 @@ export default class Agents extends View {
       const sp = spaces().find((x) => x.active);
       const cwd = panes().find((p) => p.focused)?.cwd;
       this.repoInput.set_value(sp?.folder || cwd || "");
-      this.ticketInput.set_value("");
+      this.branchInput.set_value("");
     }
     cx.notify();
   }
@@ -1237,11 +1237,11 @@ export default class Agents extends View {
     h.error = "";
     cx.notify();
     try {
-      const { path, branch } = await hire(exec, { ticket: this.ticketInput.value(), repo: this.repoInput.value() });
+      const { path, branch } = await hire(exec, { branch: this.branchInput.value(), repo: this.repoInput.value() });
       const argv = { claude: ["claude"], codex: ["codex"], opencode: ["opencode"], agy: ["agy"], hermes: ["hermes"] }[h.program] ?? [h.program];
       run("tab.new", { name: branch, folder: path, argv, space: spaces().find((x) => x.active)?.id });
       h.open = false;
-      this.ticketInput.set_value("");
+      this.branchInput.set_value("");
     } catch (e) { h.error = String(e?.message ?? e); }
     h.busy = false;
     cx.notify();
@@ -2279,7 +2279,7 @@ export default class Agents extends View {
         return el.child(div().relative().mx(10).mt(8).flex_none().children(frame("#89b4fa", "#11111b"))
           .child(v_flex().px(12).py(10).gap(6)
             .child(div().font_family(mono).font_bold().text_size(10).text_color("#89b4fa").child("HIRE STAFF · NEW WORKTREE"))
-            .child(box(this.ticketInput))
+            .child(box(this.branchInput))
             .child(box(this.repoInput))
             .child(h_flex().gap(4).flex_wrap().children(["claude", "codex", "opencode", "agy", "hermes"].map((pg) => div().id(`hire-${pg}`).px(8).h(22).flex().items_center().cursor_pointer().border_1()
               .border_color(h.program === pg ? "#89b4fa" : "#45475a").bg(h.program === pg ? "#89b4fa22" : "#181825").text_size(10.5).font_family(mono).text_color(h.program === pg ? "#89b4fa" : "#a6adc8")
