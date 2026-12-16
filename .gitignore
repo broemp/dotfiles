@@ -10,3 +10,7 @@ local.zsh
 .config/raycast/aster-endpoint.json
 .config/lazygit/state.yml
 secrets.zsh
+
+# herdr-app: generated/regenerable files
+.config/herdr-app/mods/*/gpui-kit.d.ts
+**/__pycache__
